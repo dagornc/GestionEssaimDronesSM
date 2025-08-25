@@ -1,0 +1,101 @@
+# ==============================================================================
+# FICHIER DE CONFIGURATION CENTRAL POUR AEGIS SWARM COMMAND
+# ==============================================================================
+# Ce fichier utilise le format TOML pour une lisibilité et une maintenabilité
+# maximales. Chaque paramètre est documenté pour expliquer son rôle et son impact.
+
+# --- Paramètres Généraux du Système ---
+[system]
+# Niveau de log pour l'application.
+# Contrôle la verbosité des journaux. Les valeurs possibles sont 'DEBUG', 'INFO', 'WARNING', 'ERROR', 'CRITICAL'.
+log_level = "INFO"
+
+
+# --- Paramètres de la Simulation ---
+[simulation]
+# Durée totale de la simulation en secondes.
+duration_seconds = 300
+# Nombre de pas de temps (itérations) par seconde.
+# Une valeur plus élevée augmente la précision de la simulation mais consomme plus de CPU.
+steps_per_second = 10
+# Dimensions de la zone de simulation en mètres (X, Y, Z).
+# Définit les limites de l'environnement opérationnel cubique.
+environment_bounds = [500, 500, 200]
+
+
+# --- Paramètres de l'Essaim (Swarm) ---
+[swarm]
+# Nom de l'essaim pour identification dans les logs et le monitoring.
+name = "Alpha-Swarm-01"
+
+# --- Paramètres de l'Algorithme Hybride (HyBio-PSO) ---
+[swarm.algorithms.hybio_pso]
+# Taille de l'essaim, c'est-à-dire le nombre de drones à simuler.
+population_size = 30
+# Poids d'inertie pour l'algorithme PSO. Contrôle l'influence de la vélocité précédente.
+inertia_weight = 0.7
+# Coefficient cognitif (influence de la meilleure position personnelle) pour PSO.
+cognitive_coeff = 1.5
+# Coefficient social (influence de la meilleure position globale) pour PSO.
+social_coeff = 1.8
+# Facteur d'influence des règles Boids (séparation, alignement, cohésion) sur le mouvement global.
+boids_influence = 0.3
+# Profondeur de la hiérarchie de commandement (Alpha, Beta, Delta) inspirée de GWO.
+hierarchy_depth = 3
+# Distance minimale que les drones essaient de maintenir entre eux (règle de séparation).
+separation_distance = 25.0
+# Rayon de perception pour les règles d'alignement et de cohésion.
+perception_radius = 60.0
+
+
+# ==============================================================================
+# SECTION DES MISSIONS
+# ==============================================================================
+[mission]
+# Type de mission à exécuter au lancement.
+# Changez cette valeur pour activer la mission désirée.
+# Options valides : "patrol", "escort", "recon", "search_destroy"
+default_mission_type = "patrol"
+
+# --- Paramètres pour la mission de Patrouille ---
+[mission.patrol]
+# Coordonnées des points de passage que l'essaim suivra en boucle.
+waypoints = [
+  [100, 100, 50],
+  [400, 100, 50],
+  [400, 400, 50],
+  [100, 400, 50],
+]
+
+# --- Paramètres pour la mission d'Escorte ---
+[mission.escort]
+# Vitesse de déplacement de l'entité escortée (VIP) en mètres par seconde.
+vip_speed = 5.0
+# Points de passage que le VIP suivra durant sa mission.
+vip_waypoints = [
+    [50, 50, 75],
+    [450, 50, 75],
+    [450, 450, 75],
+    [50, 450, 75],
+    [50, 50, 75],
+]
+
+# --- Paramètres pour la mission de Reconnaissance ---
+[mission.recon]
+# Coordonnées du centre de la zone d'intérêt à explorer.
+zone_center = [250, 250, 100]
+# Rayon de la zone d'intérêt sphérique en mètres.
+zone_radius = 150.0
+# Nombre de points d'intérêt à visiter à l'intérieur de la zone pour la considérer explorée.
+exploration_points = 10
+
+# --- Paramètres pour la mission de Recherche et Destruction ---
+[mission.search_destroy]
+# Centre de la zone où la recherche doit s'effectuer.
+search_area_center = [250, 250, 100]
+# Rayon de la zone de recherche.
+search_area_radius = 200.0
+# Position statique de la cible à trouver. Elle est inconnue de l'essaim au début.
+hidden_target_position = [350, 380, 120]
+# Distance à laquelle le centre de l'essaim doit s'approcher de la cible pour la "détecter".
+detection_radius = 50.0

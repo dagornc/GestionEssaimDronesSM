@@ -1,0 +1,23 @@
+import numpy as np
+
+class MissionPlanner:
+    """Gère la logique de la mission, comme les points de passage pour une patrouille."""
+    def __init__(self, mission_config):
+        self.mission_type = mission_config['default_mission_type']
+        self.waypoints = np.array(mission_config['patrol_waypoints'])
+        self.current_waypoint_index = 0
+        self.waypoint_threshold = 15.0  # Distance pour considérer un point de passage comme atteint
+
+    def get_current_target(self, swarm_center_of_mass):
+        """Détermine la cible actuelle pour l'essaim."""
+        if self.mission_type != 'patrol' or len(self.waypoints) == 0:
+            return np.array([250, 250, 100]) # Cible par défaut
+
+        target_waypoint = self.waypoints[self.current_waypoint_index]
+        
+        distance_to_target = np.linalg.norm(swarm_center_of_mass - target_waypoint)
+        
+        if distance_to_target < self.waypoint_threshold:
+            self.current_waypoint_index = (self.current_waypoint_index + 1) % len(self.waypoints)
+        
+        return self.waypoints[self.current_waypoint_index]

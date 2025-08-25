@@ -1,0 +1,63 @@
+# Fichier de configuration central pour le système AegisSwarmCommand.
+# Ce fichier utilise le format TOML pour une lisibilité et une maintenabilité maximales.
+# Chaque paramètre est documenté pour expliquer son rôle et son impact.
+
+[system]
+# Niveau de log pour l'application.
+# Contrôle la verbosité des journaux. Les valeurs possibles sont 'DEBUG', 'INFO', 'WARNING', 'ERROR', 'CRITICAL'.
+log_level = "INFO"
+
+[simulation]
+# Durée totale de la simulation en secondes.
+# Définit combien de temps le scénario de mission s'exécutera.
+duration_seconds = 300
+# Nombre de pas de temps par seconde.
+# Une valeur plus élevée augmente la précision de la simulation mais consomme plus de CPU.
+steps_per_second = 10
+# Dimensions de la zone de simulation en mètres (X, Y, Z).
+# Définit les limites de l'environnement opérationnel cubique.
+environment_bounds = [500, 500, 200]
+
+[swarm]
+# Nom de l'essaim pour identification dans les logs et le monitoring.
+# Permet de distinguer plusieurs instances ou configurations d'essaims.
+name = "Alpha-Swarm-01"
+
+[swarm.algorithms.hybio_pso]
+# Taille de l'essaim, c'est-à-dire le nombre de drones à simuler.
+# Ce paramètre a un impact direct sur la complexité des calculs à chaque étape.
+population_size = 30
+# Poids d'inertie pour l'algorithme PSO.
+# Contrôle l'influence de la vélocité précédente sur la nouvelle. Une valeur plus élevée favorise l'exploration.
+inertia_weight = 0.7
+# Coefficient cognitif (influence de la meilleure position personnelle) pour PSO.
+# Règle l'attraction d'un drone vers la meilleure position qu'il a personnellement découverte.
+cognitive_coeff = 1.5
+# Coefficient social (influence de la meilleure position globale) pour PSO.
+# Règle l'attraction d'un drone vers la meilleure position découverte par l'ensemble de l'essaim.
+social_coeff = 1.8
+# Facteur d'influence des règles Boids (séparation, alignement, cohésion) sur le mouvement global.
+# Un poids de 0 désactive les règles Boids, un poids de 1 leur donnerait une forte prépondérance sur PSO.
+boids_influence = 0.3
+# Profondeur de la hiérarchie de commandement (Alpha, Beta, Delta) inspirée de GWO.
+# '1' signifierait un seul leader (Alpha), '3' active la hiérarchie Alpha, Beta, et Delta.
+hierarchy_depth = 3
+# Distance minimale que les drones essaient de maintenir entre eux (règle de séparation de Boids).
+# Crucial pour éviter les collisions. Exprimé en mètres.
+separation_distance = 20.0
+# Rayon de perception pour les règles Boids (alignement et cohésion).
+# Les drones ne tiendront compte que des voisins situés dans ce rayon. Exprimé en mètres.
+perception_radius = 60.0
+
+[mission]
+# Type de mission à exécuter au lancement de la simulation.
+# Les valeurs valides sont 'recon', 'patrol', 'search_destroy', 'escort'.
+default_mission_type = "patrol"
+# Coordonnées des points de passage pour la mission de patrouille.
+# Le format est une liste de listes, où chaque sous-liste est une coordonnée [X, Y, Z].
+patrol_waypoints = [
+  [100, 100, 50],
+  [400, 100, 50],
+  [400, 400, 50],
+  [100, 400, 50],
+]
